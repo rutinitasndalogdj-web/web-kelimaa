@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>🎨 TikTok Studio · AI Chatbot · Teknik Grafika</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --bg: #0f172a;
+      --card: rgba(30, 41, 59, 0.75);
+      --text: #f1f5f9;
+      --text2: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #10b981;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1000px;
+      background: var(--card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 36px;
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 55px rgba(0,0,0,0.7);
+      padding: 24px 20px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    h1 {
+      color: var(--text);
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    h1 i {
+      background: linear-gradient(45deg, #fe2c55, #25f4ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 750px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      backdrop-filter: blur(8px);
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card:hover {
+      border-color: rgba(255,255,255,0.2);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .card-header i {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    input, textarea {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: 12px 16px;
+      color: white;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.2s;
+      width: 100%;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.3);
+    }
+
+    button {
+      background: var(--primary);
+      border: none;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    button:hover {
+      background: var(--primary-dark);
+    }
+    button:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .result-box {
+      background: rgba(0,0,0,0.5);
+      border-radius: 16px;
+      padding: 12px;
+      color: #ddd;
+      font-size: 0.85rem;
+      max-height: 200px;
+      overflow-y: auto;
+      word-break: break-word;
+    }
+
+    video, audio {
+      width: 100%;
+      border-radius: 14px;
+      margin-top: 6px;
+    }
+    a.dl-link {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .chat-window {
+      background: rgba(0,0,0,0.45);
+      border-radius: 18px;
+      padding: 12px;
+      height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-msg {
+      display: flex;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+    .chat-msg.user {
+      justify-content: flex-end;
+    }
+    .chat-bubble {
+      max-width: 80%;
+      padding: 8px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+    }
+    .user .chat-bubble {
+      background: var(--primary);
+    }
+
+    .grafika-list {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      padding-left: 18px;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <h1>
+    <i class="fab fa-tiktok"></i> TikTok & AI Studio
+    <span style="font-size:0.9rem; margin-left:auto; color:var(--text2);">+ Teknik Grafika</span>
+  </h1>
+
+  <div class="grid-2col">
+    <!-- DOWNLOAD VIDEO TIKTOK -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-download"></i> Download Video TikTok</div>
+      <input type="text" id="tiktokUrl" placeholder="Tempel link TikTok...">
+      <button id="downloadBtn"><i class="fas fa-cloud-download-alt"></i> Download</button>
+      <div id="videoResult" class="result-box" style="display:none;"></div>
+    </div>
+
+    <!-- PLAY MUSIC TIKTOK -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-music"></i> Putar Musik TikTok</div>
+      <input type="text" id="musicUrl" placeholder="Link TikTok (audio)...">
+      <button id="playMusicBtn"><i class="fas fa-play"></i> Putar Audio</button>
+      <div id="musicPlayer" style="display:none;">
+        <audio controls id="audioPlayer"></audio>
+      </div>
+    </div>
+
+    <!-- AI CHATBOT -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-robot"></i> AI Chatbot</div>
+      <div class="chat-window" id="chatWindow">
+        <div class="chat-msg ai"><div class="chat-bubble">Halo! Aku AI chatbot. Tanyakan apa saja 😊</div></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="chatInput" placeholder="Ketik pesan...">
+        <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+    <!-- DASAR-DASAR TEKNIK GRAFIKA -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-paint-brush"></i> Dasar Teknik Grafika</div>
+      <div class="grafika-list">
+        <strong>🎨 Pengertian:</strong> Teknik grafika adalah ilmu cetak-mencetak & reproduksi visual.<br>
+        <strong>🖨️ Jenis Cetak:</strong><br>
+        • <em>Cetak Tinggi (Relief)</em> – stempel, linocut<br>
+        • <em>Cetak Dalam (Intaglio)</em> – engraving, etsa<br>
+        • <em>Cetak Datar (Planografi)</em> – litografi, offset<br>
+        • <em>Cetak Saring (Screen Printing)</em> – sablon<br>
+        • <em>Cetak Digital</em> – inkjet, laser<br>
+        <strong>🌈 Warna:</strong> CMYK (cyan, magenta, yellow, black) vs RGB.<br>
+        <strong>📐 Resolusi:</strong> DPI (dots per inch) – cetak minimal 300 dpi.
+      </div>
+      <button id="quizGrafikaBtn"><i class="fas fa-question-circle"></i> Kuis Singkat</button>
+      <div id="quizResult" class="result-box" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    // ========== TIKWM API SERVICE ==========
+    const TIKWM_API = 'https://www.tikwm.com/api/';
+    let abortController = null;
+
+    async function fetchTikTok(url) {
+      abortController?.abort();
+      abortController = new AbortController();
+      const res = await fetch(`${TIKWM_API}?url=${encodeURIComponent(url)}`, {
+        signal: abortController.signal
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    const $ = (s) => document.querySelector(s);
+    const show = (id) => { document.getElementById(id).style.display = 'block'; };
+    const hide = (id) => { document.getElementById(id).style.display = 'none'; };
+    const setHTML = (id, html) => { document.getElementById(id).innerHTML = html; };
+
+    // ========== DOWNLOAD VIDEO ==========
+    $('#downloadBtn').addEventListener('click', async () => {
+      const url = $('#tiktokUrl').value.trim();
+      if (!url) return alert('Masukkan link TikTok!');
+      const btn = $('#downloadBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+      hide('videoResult');
+      try {
+        const data = await fetchTikTok(url);
+        if (data?.code === 0 && data?.data) {
+          const v = data.data;
+          const playUrl = v?.play || v?.hdplay || v?.wmplay || '';
+          let html = `<strong>${v?.title || 'Video'}</strong><br>`;
+          if (playUrl) {
+            html += `<a href="${playUrl}" target="_blank" class="dl-link" download><i class="fas fa-download"></i> Unduh HD</a><br>`;
+            html += `<video controls src="${playUrl}"></video>`;
+          } else {
+            html += '⚠️ Video tidak tersedia.';
+          }
+          setHTML('videoResult', html);
+          show('videoResult');
+        } else {
+          setHTML('videoResult', '❌ Gagal. Periksa link.');
+          show('videoResult');
+        }
+      } catch (err) {
+        setHTML('videoResult', err.name === 'AbortError' ? '⏹️ Dibatalkan' : `❌ ${err.message}`);
+        show('videoResult');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-cloud-download-alt"></i> Download';
+      }
+    });
+
+    // ========== PLAY MUSIC TIKTOK ==========
+    $('#playMusicBtn').addEventListener('click', async () => {
+      const url = $('#musicUrl').value.trim();
+      if (!url) return alert('Masukkan link TikTok!');
+      const btn = $('#playMusicBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+      hide('musicPlayer');
+      try {
+        const data = await fetchTikTok(url);
+        const music = data?.data?.music;
+        if (music) {
+          $('#audioPlayer').src = music;
+          show('musicPlayer');
+          $('#audioPlayer').play()?.catch(() => {});
+        } else {
+          alert('Audio tidak ditemukan.');
+        }
+      } catch (err) {
+        alert('Gagal: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-play"></i> Putar Audio';
+      }
+    });
+
+    // ========== AI CHATBOT ==========
+    const chatWindow = $('#chatWindow');
+    function addChatMessage(text, sender = 'user') {
+      const div = document.createElement('div');
+      div.className = `chat-msg ${sender}`;
+      div.innerHTML = `<div class="chat-bubble">${text}</div>`;
+      chatWindow.appendChild(div);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function generateChatReply(msg) {
+      const lower = msg.toLowerCase();
+      if (lower.includes('halo') || lower.includes('hai')) return 'Halo! Ada yang bisa aku bantu? 😊';
+      if (lower.includes('grafika') || lower.includes('cetak')) return 'Teknik grafika meliputi cetak tinggi, dalam, datar, saring, dan digital. Mau tahu lebih?';
+      if (lower.includes('tiktok')) return 'Aku bisa bantu download video TikTok! Cukup tempel link-nya.';
+      if (lower.includes('warna')) return 'Di grafika, CMYK digunakan untuk cetak, sedangkan RGB untuk layar digital.';
+      return 'Itu pertanyaan menarik! Coba tanyakan hal lain atau minta bantuan spesifik ya. 🤖';
+    }
+
+    $('#sendChatBtn').addEventListener('click', () => {
+      const input = $('#chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      addChatMessage(text, 'user');
+      input.value = '';
+      setTimeout(() => {
+        addChatMessage(generateChatReply(text), 'ai');
+      }, 400);
+    });
+
+    $('#chatInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') $('#sendChatBtn').click();
+    });
+
+    // ========== KUIS TEKNIK GRAFIKA ==========
+    $('#quizGrafikaBtn').addEventListener('click', () => {
+      const questions = [
+        { q: 'Apa singkatan dari CMYK?', a: 'Cyan, Magenta, Yellow, Black' },
+        { q: 'Cetak sablon termasuk jenis cetak?', a: 'Cetak saring (screen printing)' },
+        { q: 'Resolusi minimal untuk cetak berkualitas?', a: '300 DPI' },
+      ];
+      const random = questions[Math.floor(Math.random() * questions.length)];
+      const answer = prompt(random.q);
+      if (answer) {
+        const correct = answer.toLowerCase().includes(random.a.toLowerCase().substring(0,5));
+        setHTML('quizResult', correct ? '✅ Benar! ' + random.a : `❌ Kurang tepat. Jawaban: ${random.a}`);
+        show('quizResult');
+      }
+    });
+
+    console.log('✅ Aplikasi siap: TikTok Downloader, Music, AI Chatbot, Teknik Grafika');
+  })();
+</script>
+</body>
+        </html>
